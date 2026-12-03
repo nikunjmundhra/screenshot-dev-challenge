@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAA Lab Experiments</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #f4f6f8;
+    color: #17202b;
+    font-family: Arial, sans-serif;
+  }
+  main { max-width: 1000px; margin: 0 auto; }
+  .experiment { margin: 0 0 24px; }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  pre {
+    margin: 0;
+    padding: 18px;
+    overflow-x: auto;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #fff;
+    color: #202833;
+    font: 14px/1.55 Consolas, "Courier New", monospace;
+    white-space: pre;
+  }
+  @media (max-width: 600px) {
+    body { padding: 14px; }
+    h2 { font-size: 17px; }
+    pre { padding: 13px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+    <section class="experiment">
+      <h2>Experiment 1 — Sorting Algorithms &amp; Complexity Analysis</h2>
+      <pre><code># 1.1 Bubble Sort
+n = int(input(&quot;Enter the number of elements: &quot;))
+arr = []
+print(f&quot;Enter {n} elements:&quot;)
+for i in range(n):
+    arr.append(int(input()))
+
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if arr[j] &gt; arr[j + 1]:
+            temp = arr[j]
+            arr[j] = arr[j + 1]
+            arr[j + 1] = temp
+
+print(&quot;Sorted array:&quot;, end=&quot; &quot;)
+for i in range(n):
+    print(arr[i], end=&quot; &quot;)
+
+# 1.2 Insertion Sort
+n = int(input(&quot;Enter the number of elements: &quot;))
+arr = []
+print(f&quot;Enter {n} elements:&quot;)
+for i in range(n):
+    arr.append(int(input()))
+
+for i in range(1, n):
+    key = arr[i]
+    j = i - 1
+
+    while j &gt;= 0 and arr[j] &gt; key:
+        arr[j + 1] = arr[j]
+        j -= 1
+    arr[j + 1] = key
+
+print(&quot;Sorted array:&quot;, end=&quot; &quot;)
+for i in range(n):
+    print(arr[i], end=&quot; &quot;)
+
+# 1.3 Selection Sort
+n = int(input(&quot;Enter the number of elements: &quot;))
+arr = []
+print(f&quot;Enter {n} elements:&quot;)
+for i in range(n):
+    arr.append(int(input()))
+
+for i in range(n - 1):
+    minIndex = i
+    for j in range(i + 1, n):
+        if arr[j] &lt; arr[minIndex]:
+            minIndex = j
+    temp = arr[i]
+    arr[i] = arr[minIndex]
+    arr[minIndex] = temp
+
+print(&quot;Sorted array:&quot;, end=&quot; &quot;)
+for i in range(n):
+    print(arr[i], end=&quot; &quot;)
+
+# 1.4 Merge Sort
+def merge_sort(arr):
+    if len(arr) &gt; 1:
+
+        mid = len(arr) // 2
+
+        left = arr[:mid]
+        right = arr[mid:]
+
+        merge_sort(left)
+        merge_sort(right)
+
+        i = 0
+        j = 0
+        k = 0
+
+        while i &lt; len(left) and j &lt; len(right):
+
+            if left[i] &lt; right[j]:
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k] = right[j]
+                j += 1
+
+            k += 1
+
+        while i &lt; len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j &lt; len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+
+n = int(input(&quot;Enter the number of elements:&quot;))
+arr = []
+print(f&quot;Enter {n} elements:&quot;)
+for i in range(n):
+    arr.append(int(input()))
+
+merge_sort(arr)
+
+print(&quot;Sorted array:&quot;, end=&quot; &quot;)
+for i in range(n):
+    print(arr[i], end=&quot; &quot;)
+
+# 1.5 Quick Sort
+def quick_sort(arr, low, high):
+
+    if low &lt; high:
+
+        pivot = arr[high]
+        i = low - 1
+
+        for j in range(low, high):
+            if arr[j] &lt;= pivot:
+                i += 1
+                arr[i], arr[j] = arr[j], arr[i]
+
+        arr[i + 1], arr[high] = arr[high], arr[i + 1]
+        pi = i + 1
+
+        quick_sort(arr, low, pi - 1)
+        quick_sort(arr, pi + 1, high)
+
+
+n = int(input(&quot;Enter the number of elements: &quot;))
+arr = []
+print(f&quot;Enter {n} elements:&quot;)
+for i in range(n):
+    arr.append(int(input()))
+
+quick_sort(arr, 0, n - 1)
+
+print(&quot;Sorted array:&quot;, end=&quot; &quot;)
+for i in range(n):
+    print(arr[i], end=&quot; &quot;)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 2 — Linear Search &amp; Binary Search</h2>
+      <pre><code># 2.1 Linear Search
+LINEAR_SEARCH(A, n, key)
+    FOR i ← 0 TO n - 1 DO
+        IF A[i] = key THEN
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1
+
+# 2.2 Binary Search
+BINARY_SEARCH(A, n, key)
+    low ← 0
+    high ← n - 1
+
+    WHILE low ≤ high DO
+        mid ← (low + high) / 2
+
+        IF A[mid] = key THEN
+             RETURN mid
+        ELSE IF key &lt; A[mid] THEN
+             high ← mid - 1
+        ELSE
+             low ← mid + 1
+        END IF
+    END WHILE
+
+    RETURN -1</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 3 — Missing Integer in Range 1…n</h2>
+      <pre><code>lst = [2, 5, 6, 8, 1, 3, 4]
+
+min_val = min(lst)
+max_val = max(lst)
+
+for i in range(min_val, max_val + 1):
+    if i not in lst:
+        print(&quot;missing value: &quot; + str(i))</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 4 — Count of 0s in a Sorted Binary Array</h2>
+      <pre><code>def count_zeros(lst):
+
+    left, right = 0, len(lst)
+
+    while left &lt; right:
+
+        mid = (left + right) // 2
+
+        if lst[mid] == 1:
+            right = mid
+        else:
+            left = mid + 1
+
+    return left
+
+lst = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+       1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+
+print(&quot;number of 0s:&quot;, count_zeros(lst))</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 5 — Kth Smallest Element of Two Lists</h2>
+      <pre><code>def kth_element(a, b, k):
+    lst = a + b
+    print(&quot;kth element is &quot; + str(sorted(lst)[k - 1]))
+
+
+a, b, k = [2, 3, 6, 7, 9], [1, 4, 8, 10], 5
+kth_element(a, b, k)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 6 — Hybridized Quick Sort</h2>
+      <pre><code>import random
+import time
+import statistics
+
+CUTOFF = 10
+
+
+def insertion_sort(arr, low, high):
+    &quot;&quot;&quot;Sort arr[low..high] (inclusive) in place.&quot;&quot;&quot;
+    for i in range(low + 1, high + 1):
+        key = arr[i]
+        j = i - 1
+        while j &gt;= low and arr[j] &gt; key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+
+
+def partition(arr, low, high):
+    r = random.randint(low, high)
+    arr[r], arr[high] = arr[high], arr[r]
+    pivot = arr[high]
+    i = low - 1
+    for j in range(low, high):
+        if arr[j] &lt; pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i + 1], arr[high] = arr[high], arr[i + 1]
+    return i + 1
+
+
+def hybrid_quicksort(arr, low=0, high=None):
+    if high is None:
+        high = len(arr) - 1
+    if low &gt;= high:
+        return
+    if high - low + 1 &lt;= CUTOFF:
+        insertion_sort(arr, low, high)
+        return
+    p = partition(arr, low, high)
+    hybrid_quicksort(arr, low, p - 1)
+    hybrid_quicksort(arr, p + 1, high)
+
+
+def quicksort(arr, low=0, high=None):
+    if high is None:
+        high = len(arr) - 1
+    if low &gt;= high:
+        return
+    p = partition(arr, low, high)
+    quicksort(arr, low, p - 1)
+    quicksort(arr, p + 1, high)
+
+
+lst = [29, 3, 17, 8, 45, 1, 22, 14, 36, 5, 40, 11, 2, 31, 19, 7]
+print(&quot;before:&quot;, lst)
+hybrid_quicksort(lst)
+print(&quot;after:&quot;, lst)
+assert lst == sorted(lst)
+
+N = 100_000
+RUNS = 10
+quicksort_times = []
+hybrid_times = []
+
+for run in range(RUNS):
+
+    original = [random.randint(0, 1_000_000) for _ in range(N)]
+    arr1 = original.copy()
+    arr2 = original.copy()
+
+    start = time.perf_counter()
+    quicksort(arr1)
+    end = time.perf_counter()
+    quicksort_times.append(end - start)
+
+    start = time.perf_counter()
+    hybrid_quicksort(arr2)
+    end = time.perf_counter()
+    hybrid_times.append(end - start)
+
+    print(
+        f&quot;Run {run + 1}: &quot;
+        f&quot;Quick Sort = {quicksort_times[-1]:.4f} s, &quot;
+        f&quot;Hybrid Quick Sort = {hybrid_times[-1]:.4f} s&quot;
+    )
+
+avg_quick = statistics.mean(quicksort_times)
+avg_hybrid = statistics.mean(hybrid_times)
+
+print(&quot;\n--- Average Running Time ---&quot;)
+print(f&quot;Normal Quick Sort: {avg_quick:.4f} seconds&quot;)
+print(f&quot;Hybrid Quick Sort: {avg_hybrid:.4f} seconds&quot;)
+
+if avg_hybrid &lt; avg_quick:
+    improvement = (avg_quick - avg_hybrid) / avg_quick * 100
+    print(f&quot;Hybrid Quick Sort is {improvement:.2f}% faster.&quot;)
+elif avg_quick &lt; avg_hybrid:
+    difference = (avg_hybrid - avg_quick) / avg_quick * 100
+    print(f&quot;Hybrid Quick Sort is {difference:.2f}% slower.&quot;)
+else:
+    print(&quot;Both algorithms have the same average running time.&quot;)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 7 — Strassen&#x27;s Matrix Multiplication vs Naive Method</h2>
+      <pre><code>import random
+import time
+import matplotlib.pyplot as plt
+
+
+def naive_multiply(A, B):
+    n = len(A)
+    C = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            for k in range(n):
+                C[i][j] += A[i][k] * B[k][j]
+    return C
+
+
+def add(A, B):
+    n = len(A)
+    return [[A[i][j] + B[i][j] for j in range(n)] for i in range(n)]
+
+
+def sub(A, B):
+    n = len(A)
+    return [[A[i][j] - B[i][j] for j in range(n)] for i in range(n)]
+
+
+def strassen(A, B):
+    n = len(A)
+    if n == 1:
+        return [[A[0][0] * B[0][0]]]
+
+    mid = n // 2
+
+    A11 = [row[:mid] for row in A[:mid]]
+    A12 = [row[mid:] for row in A[:mid]]
+    A21 = [row[:mid] for row in A[mid:]]
+    A22 = [row[mid:] for row in A[mid:]]
+
+    B11 = [row[:mid] for row in B[:mid]]
+    B12 = [row[mid:] for row in B[:mid]]
+    B21 = [row[:mid] for row in B[mid:]]
+    B22 = [row[mid:] for row in B[mid:]]
+
+    M1 = strassen(add(A11, A22), add(B11, B22))
+    M2 = strassen(add(A21, A22), B11)
+    M3 = strassen(A11, sub(B12, B22))
+    M4 = strassen(A22, sub(B21, B11))
+    M5 = strassen(add(A11, A12), B22)
+    M6 = strassen(sub(A21, A11), add(B11, B12))
+    M7 = strassen(sub(A12, A22), add(B21, B22))
+
+    C11 = add(sub(add(M1, M4), M5), M7)
+    C12 = add(M3, M5)
+    C21 = add(M2, M4)
+    C22 = add(sub(add(M1, M3), M2), M6)
+
+    C = []
+    for i in range(mid):
+        C.append(C11[i] + C12[i])
+    for i in range(mid):
+        C.append(C21[i] + C22[i])
+    return C
+
+
+def next_power_of_2(n):
+    p = 1
+    while p &lt; n:
+        p *= 2
+    return p
+
+
+def pad_matrix(M, size):
+    n = len(M)
+    padded = [[0] * size for _ in range(size)]
+
+     for i in range(n):
+         for j in range(n):
+             padded[i][j] = M[i][j]
+     return padded
+
+
+ def strassen_multiply(A, B):
+     n = len(A)
+     size = next_power_of_2(n)
+     Ap = pad_matrix(A, size)
+     Bp = pad_matrix(B, size)
+     Cp = strassen(Ap, Bp)
+     return [row[:n] for row in Cp[:n]]
+
+
+ sizes = [3, 4, 5, 6, 7, 8]
+ REPEATS = 1000
+
+ naive_times = []
+ strassen_times = []
+
+ for n in sizes:
+
+     A = [[random.randint(0, 9) for _ in range(n)] for _ in range(n)]
+     B = [[random.randint(0, 9) for _ in range(n)] for _ in range(n)]
+
+     assert naive_multiply(A, B) == strassen_multiply(A, B)
+
+     start = time.perf_counter()
+     for _ in range(REPEATS):
+         naive_multiply(A, B)
+     end = time.perf_counter()
+     naive_times.append((end - start) / REPEATS * 1_000_000)
+
+     start = time.perf_counter()
+     for _ in range(REPEATS):
+         strassen_multiply(A, B)
+     end = time.perf_counter()
+     strassen_times.append((end - start) / REPEATS * 1_000_000)
+
+     print(
+         f&quot;n = {n}: &quot;
+         f&quot;Naive = {naive_times[-1]:.2f} microseconds, &quot;
+         f&quot;Strassen = {strassen_times[-1]:.2f} microseconds&quot;
+     )
+
+ x = range(len(sizes))
+ width = 0.35
+
+ plt.bar([i - width / 2 for i in x], naive_times, width, label=&quot;Naive&quot;)
+ plt.bar([i + width / 2 for i in x], strassen_times, width, label=&quot;Strassen&quot;)
+ plt.xticks(list(x), sizes)
+ plt.xlabel(&quot;Matrix size (n x n)&quot;)
+ plt.ylabel(&quot;Average time per multiplication (microseconds)&quot;)
+ plt.title(&quot;Naive vs Strassen Matrix Multiplication&quot;)
+ plt.legend()
+ plt.show()</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 8 — Multiplication of Two N-bit Numbers</h2>
+      <pre><code>import random
+import time
+
+
+def naive_multiply(x, y):
+    return x * y
+
+
+def dc_multiply(x, y, n):
+    if n == 1:
+        return x * y
+
+    half = n // 2
+    mask = (1 &lt;&lt; half) - 1
+
+    xh = x &gt;&gt; half
+    xl = x &amp; mask
+    yh = y &gt;&gt; half
+    yl = y &amp; mask
+
+    hh = dc_multiply(xh, yh, half)
+    hl = dc_multiply(xh, yl, half)
+    lh = dc_multiply(xl, yh, half)
+    ll = dc_multiply(xl, yl, half)
+
+    return (hh &lt;&lt; n) + ((hl + lh) &lt;&lt; half) + ll
+
+
+sizes = [4, 8, 16, 32, 64]
+REPEATS = 1000
+
+for n in sizes:
+    x = random.getrandbits(n) | (1 &lt;&lt; (n - 1))
+    y = random.getrandbits(n) | (1 &lt;&lt; (n - 1))
+    assert naive_multiply(x, y) == dc_multiply(x, y, n)
+
+    start = time.perf_counter()
+    for _ in range(REPEATS):
+        naive_multiply(x, y)
+    end = time.perf_counter()
+    naive_time = (end - start) / REPEATS * 1_000_000
+
+    start = time.perf_counter()
+    for _ in range(REPEATS):
+        dc_multiply(x, y, n)
+    end = time.perf_counter()
+    dc_time = (end - start) / REPEATS * 1_000_000
+
+    print(
+        f&quot;N = {n}: &quot;
+        f&quot;Naive = {naive_time:.3f} microseconds, &quot;
+        f&quot;Divide and Conquer = {dc_time:.3f} microseconds&quot;
+    )</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 9 — Longest Common Subsequence</h2>
+      <pre><code>def Lcs(A, B):
+
+    N = len(A)
+    M = len(B)
+
+    L = [[0] * (M + 1) for _ in range(N + 1)]
+
+    for i in range(1, N + 1):
+        for j in range(1, M + 1):
+            if A[i - 1] == B[j - 1]:
+                L[i][j] = L[i - 1][j - 1] + 1
+            else:
+                L[i][j] = max(L[i - 1][j], L[i][j - 1])
+
+    result = []
+    i = N
+    j = M
+
+    while i &gt; 0 and j &gt; 0:
+        if A[i - 1] == B[j - 1]:
+            result.append(A[i - 1])
+            i -= 1
+            j -= 1
+        elif L[i - 1][j] &gt;= L[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+
+    result.reverse()
+    return L, L[N][M], result
+
+
+A = [1, 2, 3, 2, 4, 1, 2]
+B = [2, 4, 3, 1, 2, 1]
+
+L, length, sequence = Lcs(A, B)
+
+print(&quot;A =&quot;, A)
+print(&quot;B =&quot;, B)
+print()
+
+print(&quot;LCS table (rows: A, columns: B):&quot;)
+for row in L:
+    print(row)
+print()
+
+print(&quot;Length of LCS:&quot;, length)
+print(&quot;LCS:&quot;, sequence)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 10 — Longest Increasing Subsequence</h2>
+      <pre><code>def lis(A):
+
+    n = len(A)
+    if n == 0:
+        return [], 0, []
+
+    L = [1] * n
+    prev = [-1] * n
+
+    for i in range(1, n):
+        for j in range(i):
+            if A[j] &lt; A[i] and L[j] + 1 &gt; L[i]:
+                L[i] = L[j] + 1
+                prev[i] = j
+
+    end = 0
+    for i in range(n):
+        if L[i] &gt; L[end]:
+            end = i
+
+    sequence = []
+    k = end
+
+    # Reconstruct the subsequence by walking back through `prev`
+    while k != -1:
+        sequence.append(A[k])
+        k = prev[k]
+
+    sequence.reverse()
+
+    return L[end], A[end], sequence</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 11 — Matrix Chain Multiplication</h2>
+      <pre><code>def matrix_chain_order(d):
+
+    n = len(d) - 1
+    cost = [[0] * n for _ in range(n)]
+    split = [[0] * n for _ in range(n)]
+
+    for length in range(2, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            cost[i][j] = float(&quot;inf&quot;)
+
+            for k in range(i, j):
+                q = cost[i][k] + cost[k + 1][j]
+                q += d[i] * d[k + 1] * d[j + 1]
+
+                if q &lt; cost[i][j]:
+                    cost[i][j] = q
+                    split[i][j] = k
+
+    def parenthesize(i, j):
+        if i == j:
+            return f&quot;M{i + 1}&quot;
+        k = split[i][j]
+        left = parenthesize(i, k)
+        right = parenthesize(k + 1, j)
+        return f&quot;({left} x {right})&quot;
+
+    return cost[0][n - 1], parenthesize(0, n - 1)
+
+
+dimensions = [10, 30, 5, 60, 2]
+
+min_cost, order = matrix_chain_order(dimensions)
+
+print(&quot;Dimensions:&quot;, dimensions)
+print(&quot;Optimal parenthesization:&quot;, order)
+print(&quot;Minimum scalar multiplications:&quot;, min_cost)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 12 — 0/1 Knapsack Problem</h2>
+      <pre><code>def knapsack(weights, val, capacity):
+
+    n = len(weights)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        weight = weights[i - 1]
+        value = val[i - 1]
+
+        for c in range(capacity + 1):
+            dp[i][c] = dp[i - 1][c]
+            if weight &lt;= c:
+                take = value + dp[i - 1][c - weight]
+                dp[i][c] = max(dp[i][c], take)
+
+    chosen = []
+    c = capacity
+
+    for i in range(n, 0, -1):
+        if dp[i][c] != dp[i - 1][c]:
+            chosen.append(i)
+            c -= weights[i - 1]
+
+    chosen.reverse()
+    return dp[n][capacity], chosen
+
+
+weights = [2, 3, 4, 5, 9]
+val = [3, 4, 5, 8, 10]
+capacity = 10
+
+max_value, items = knapsack(weights, val, capacity)
+
+print(&quot;Weights:&quot;, weights)
+print(&quot;Values:&quot;, val)
+print(&quot;Capacity:&quot;, capacity)
+print(&quot;Selected item numbers:&quot;, items)
+print(&quot;Total weight:&quot;, sum(weights[i - 1] for i in items))
+print(&quot;Maximum value:&quot;, max_value)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 13 — Minimum Spanning Tree using Prim&#x27;s Algorithm</h2>
+      <pre><code>import heapq
+
+
+def prim_mst(n, edges):
+
+    graph = [[] for _ in range(n)]
+
+    for u, v, w in edges:
+        graph[u].append((w, v))
+        graph[v].append((w, u))
+
+    visited = [False] * n
+    mst = []
+    total = 0
+
+    heap = [(0, 0, -1)]
+
+    while heap:
+
+        w, u, parent = heapq.heappop(heap)
+
+        if visited[u]:
+            continue
+
+        visited[u] = True
+
+        if parent != -1:
+            mst.append((parent, u, w))
+            total += w
+
+        for weight, v in graph[u]:
+            if not visited[v]:
+                heapq.heappush(heap, (weight, v, u))
+
+    return mst, total
+
+
+edges = [
+    (0, 1, 4), (0, 7, 8), (1, 2, 8), (1, 7, 11),
+    (2, 3, 7), (2, 8, 2), (2, 5, 4), (3, 4, 9),
+    (3, 5, 14), (4, 5, 10), (5, 6, 2), (6, 7, 1),
+    (6, 8, 6), (7, 8, 7)
+]
+
+mst, total = prim_mst(9, edges)
+
+print(&quot;Edges in MST (u - v : weight):&quot;)
+for u, v, w in mst:
+    print(u, &quot;-&quot;, v, &quot;:&quot;, w)
+
+print(&quot;Total weight of MST:&quot;, total)</code></pre>
+    </section>
+
+    <section class="experiment">
+      <h2>Experiment 14 — Minimum Spanning Tree using Kruskal&#x27;s Algorithm</h2>
+      <pre><code>def kruskal_mst(n, edges):
+
+    parent = list(range(n))
+    rank = [0] * n
+
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            return False
+        if rank[ra] &lt; rank[rb]:
+            ra, rb = rb, ra
+        parent[rb] = ra
+        if rank[ra] == rank[rb]:
+            rank[ra] += 1
+        return True
+
+    mst = []
+    total = 0
+
+    for u, v, w in sorted(edges, key=lambda e: e[2]):
+        if union(u, v):
+            mst.append((u, v, w))
+            total += w
+
+    return mst, total
+
+edges = [
+    (0, 1, 4), (0, 7, 8), (1, 2, 8), (1, 7, 11),
+    (2, 3, 7), (2, 8, 2), (2, 5, 4), (3, 4, 9),
+    (3, 5, 14), (4, 5, 10), (5, 6, 2), (6, 7, 1),
+    (6, 8, 6), (7, 8, 7)
+]
+
+mst, total = kruskal_mst(9, edges)
+
+print(&quot;Edges in MST (u - v : weight):&quot;)
+for u, v, w in mst:
+    print(u, &quot;-&quot;, v, &quot;:&quot;, w)
+
+print(&quot;Total weight of MST:&quot;, total)</code></pre>
+    </section>
+</main>
+</body>
+</html>
